@@ -1,0 +1,127 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3306/Glemoa
+    username: root
+    password: YOUR_DB_PASSWORD
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+    show-sql: true
+    hibernate:
+      ddl-auto: none
+  data:
+    redis:
+      host: localhost
+      port: 6379
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  task:
+    scheduling:
+      pool:
+        size: 13
+
+jwt:
+  expiration: 1000
+  secretKey: YOUR_JWT_SECRET_KEY_BASE64
+  expirationRt: 288000
+  secretKeyRt: YOUR_JWT_REFRESH_SECRET_KEY_BASE64
+
+oauth:
+  google:
+    client-id: YOUR_GOOGLE_CLIENT_ID
+    client-secret: YOUR_GOOGLE_CLIENT_SECRET
+    redirect-uri: http://localhost:3000/oauth/google/redirect
+  kakao:
+    client-id: YOUR_KAKAO_CLIENT_ID
+    redirect-uri: http://localhost:3000/oauth/kakao/redirect
+
+glemoa:
+  batch-size: 100
+  crawlers:
+    - name: arcaLiveCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 1440
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: bobaedreamCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: clienCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: dcInsideCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: etolandCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: fmkoreaCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: humorunivCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: invenCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: mlbparkCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: natePannCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: ppomppuCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: ruliwebCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+    - name: theqooCrawler
+      cron: "0 */5 * * * *"
+      lookback-minutes: 60
+      initial-crawl-days: 7
+      restart-crawl-minutes: 1440
+      enabled: true
+
+logging:
+  level:
+    root: INFO
