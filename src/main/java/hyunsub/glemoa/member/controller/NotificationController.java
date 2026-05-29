@@ -1,6 +1,6 @@
-﻿package hyunsub.glemoa.member.controller;
+package hyunsub.glemoa.member.controller;
 
-import hyunsub.glemoa.member.dto.PostDto;
+import hyunsub.glemoa.reader.dto.PostDto;
 import hyunsub.glemoa.member.dto.NotificationReqDto;
 import hyunsub.glemoa.member.service.NotificationService;
 import lombok.extern.slf4j.Slf4j;

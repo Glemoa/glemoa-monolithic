@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.viewcount.repository;
+package hyunsub.glemoa.viewcount.repository;
 
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.data.redis.core.ZSetOperations.TypedTuple;

@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.collector.crawler;
+package hyunsub.glemoa.collector.crawler;
 
 import hyunsub.glemoa.reader.domain.Post;
 

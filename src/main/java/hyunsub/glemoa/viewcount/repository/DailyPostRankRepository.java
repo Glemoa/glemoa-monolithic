@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.viewcount.repository;
+package hyunsub.glemoa.viewcount.repository;
 
 import hyunsub.glemoa.viewcount.domain.DailyPostRank;
 import org.springframework.data.jpa.repository.JpaRepository;

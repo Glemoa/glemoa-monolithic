@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.reader.service;
+package hyunsub.glemoa.reader.service;
 
 import hyunsub.glemoa.reader.common.PageLimitCalculator;
 import hyunsub.glemoa.reader.domain.Post;

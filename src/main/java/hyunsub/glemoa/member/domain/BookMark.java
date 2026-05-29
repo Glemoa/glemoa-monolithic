@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.member.domain;
+package hyunsub.glemoa.member.domain;
 
 import hyunsub.glemoa.member.domain.Member;
 import jakarta.persistence.*;

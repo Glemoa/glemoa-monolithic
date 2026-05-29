@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.viewcount.domain;
+package hyunsub.glemoa.viewcount.domain;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;

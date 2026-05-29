@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.collector.config;
+package hyunsub.glemoa.collector.config;
 
 import lombok.Getter;
 import lombok.Setter;

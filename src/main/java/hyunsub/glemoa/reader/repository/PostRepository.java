@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.reader.repository;
+package hyunsub.glemoa.reader.repository;
 
 import hyunsub.glemoa.reader.domain.Post;
 import org.springframework.data.domain.Pageable;

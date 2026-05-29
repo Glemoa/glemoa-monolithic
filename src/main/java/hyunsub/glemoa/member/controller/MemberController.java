@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.member.controller;
+package hyunsub.glemoa.member.controller;
 
 import hyunsub.glemoa.global.jwt.JwtTokenProvider;
 import hyunsub.glemoa.member.domain.Member;

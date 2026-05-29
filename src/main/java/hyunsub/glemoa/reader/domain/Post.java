@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.reader.domain;
+package hyunsub.glemoa.reader.domain;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

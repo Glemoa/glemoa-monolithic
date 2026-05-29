@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.member.controller;
+package hyunsub.glemoa.member.controller;
 
 import hyunsub.glemoa.member.dto.BookmarkPageResDto;
 import hyunsub.glemoa.member.dto.PostIdDto;

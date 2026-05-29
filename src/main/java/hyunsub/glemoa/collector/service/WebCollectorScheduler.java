@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.collector.service;
+package hyunsub.glemoa.collector.service;
 
 /**
  * @deprecated This scheduler has been replaced by DynamicCrawlerScheduler and is no longer in use.

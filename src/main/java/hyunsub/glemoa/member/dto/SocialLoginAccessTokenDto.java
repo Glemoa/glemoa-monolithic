@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.member.dto;
+package hyunsub.glemoa.member.dto;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.AllArgsConstructor;

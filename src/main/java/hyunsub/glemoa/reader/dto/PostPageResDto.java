@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.reader.dto;
+package hyunsub.glemoa.reader.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

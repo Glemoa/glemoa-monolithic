@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.global.jwt;
+package hyunsub.glemoa.global.jwt;
 
 import hyunsub.glemoa.member.domain.Role;
 import io.jsonwebtoken.Claims;

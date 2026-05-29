@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.viewcount.repository;
+package hyunsub.glemoa.viewcount.repository;
 
 import hyunsub.glemoa.viewcount.domain.PostViewCount;
 import org.springframework.data.jpa.repository.JpaRepository;

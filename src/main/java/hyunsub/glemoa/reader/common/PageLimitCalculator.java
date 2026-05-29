@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.reader.common;
+package hyunsub.glemoa.reader.common;
 
 
 public final class PageLimitCalculator {

@@ -1,4 +1,4 @@
-﻿package hyunsub.glemoa.viewcount.service;
+package hyunsub.glemoa.viewcount.service;
 
 import hyunsub.glemoa.viewcount.domain.DailyPostRank;
 import hyunsub.glemoa.viewcount.repository.DailyPostRankRepository;
