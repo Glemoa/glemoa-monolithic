@@ -1,6 +1,7 @@
-﻿package hyunsub.glemoa.viewcount.service;
+package hyunsub.glemoa.viewcount.service;
 
-import hyunsub.glemoa.viewcount.dto.RankedPostDto;
+import hyunsub.glemoa.reader.dto.PostDto;
+import hyunsub.glemoa.reader.service.PostService;
 import hyunsub.glemoa.viewcount.repository.ViewCountRedisRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.redis.core.ZSetOperations.TypedTuple;
@@ -18,21 +19,21 @@ import java.util.Set;
 public class ViewCountService {
     private final ViewCountRedisRepository viewCountRedisRepository;
     private final ViewCountDbBackUpService viewCountDbBackUpService;
-    private final ReaderFeign readerFeign;
+    private final PostService postService;
 
     private static final int BACK_UP_BATCH_SIZE = 100;
 
     public ViewCountService(ViewCountRedisRepository viewCountRedisRepository,
-                            ViewCountDbBackUpService viewCountDbBackUpService, ReaderFeign readerFeign) {
+                            ViewCountDbBackUpService viewCountDbBackUpService, PostService postService) {
         this.viewCountRedisRepository = viewCountRedisRepository;
         this.viewCountDbBackUpService = viewCountDbBackUpService;
-        this.readerFeign = readerFeign;
+        this.postService = postService;
     }
 
     public void increase(Long postId) {
         Long count = viewCountRedisRepository.redisIncrease(postId, LocalDate.now());
 
-        if(count % BACK_UP_BATCH_SIZE == 0) {
+        if (count % BACK_UP_BATCH_SIZE == 0) {
             viewCountDbBackUpService.backUp(postId, count);
         }
     }
@@ -41,20 +42,18 @@ public class ViewCountService {
         return viewCountRedisRepository.redisCount(postId, LocalDate.now());
     }
 
-    public List<RankedPostDto> getDailyRank(long start, long end) {
+    public List<PostDto> getDailyRank(long start, long end) {
         Set<TypedTuple<String>> dailyRank = viewCountRedisRepository.redisGetDailyRank(start, end, LocalDate.now());
         List<Long> rankedPostIds = new ArrayList<>();
 
-        // 일간 순위가 없다면 비어 있는 채로 반환
-        if(dailyRank.isEmpty()) {
+        if (dailyRank.isEmpty()) {
             return new ArrayList<>();
         }
 
-        for(TypedTuple<String> tuple : dailyRank) {
+        for (TypedTuple<String> tuple : dailyRank) {
             String postId = tuple.getValue();
             Long viewCount = tuple.getScore() != null ? tuple.getScore().longValue() : 0L;
 
-            // postId::302837 형식의 key를 id만 추출
             Long postIdNumber = viewCountRedisRepository.parsePostId(postId);
 
             if (postIdNumber != null) {
@@ -65,6 +64,6 @@ public class ViewCountService {
             }
         }
 
-        return readerFeign.viewBookMarkedPostByPostIdList(rankedPostIds);
+        return postService.viewBookMarkedPostByPostIdList(rankedPostIds);
     }
 }

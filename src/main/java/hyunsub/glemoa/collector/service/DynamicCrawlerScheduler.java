@@ -1,10 +1,10 @@
-﻿package hyunsub.glemoa.collector.service;
+package hyunsub.glemoa.collector.service;
 
 import hyunsub.glemoa.collector.config.CrawlerProperties;
-import hyunsub.glemoa.reader.repository.PostDocumentRepository;
-import hyunsub.glemoa.reader.repository.PostRepository;
 import hyunsub.glemoa.collector.crawler.ICrawler;
-import hyunsub.glemoa.collector.crawler.MemberFeign;
+import hyunsub.glemoa.member.service.KeywordService;
+import hyunsub.glemoa.member.service.NotificationService;
+import hyunsub.glemoa.reader.repository.PostRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
@@ -25,11 +25,10 @@ public class DynamicCrawlerScheduler implements InitializingBean {
     private final TaskScheduler taskScheduler;
     private final CrawlerProperties crawlerProperties;
     private final PostRepository postRepository;
-    private final PostDocumentRepository postDocumentRepository; // 추가: Elasticsearch Repository
-    private final MemberFeign memberFeign;
+    private final KeywordService keywordService;
+    private final NotificationService notificationService;
     private final Map<String, ICrawler> crawlers;
 
-    // [수정] 단일 공용 락 -> 크롤러별 개별 락을 보관하는 Map으로 변경
     private final Map<String, ReentrantLock> crawlerLocks = new ConcurrentHashMap<>();
 
     @Value("${glemoa.batch-size:100}")
@@ -44,12 +43,11 @@ public class DynamicCrawlerScheduler implements InitializingBean {
                 if (crawler != null) {
                     log.info("스케줄링 등록: {} (cron: {})", config.getName(), config.getCron());
 
-                    // [수정] 크롤러 이름에 맞는 개별 락을 찾거나 새로 생성
                     ReentrantLock individualLock = crawlerLocks.computeIfAbsent(config.getName(), k -> new ReentrantLock());
 
                     taskScheduler.schedule(
-                        // [수정] 개별 락(individualLock)을 CrawlerJob에 전달
-                        new CrawlerJob(crawler, postRepository, postDocumentRepository, memberFeign, config.getInitialCrawlDays(), batchSize,
+                        new CrawlerJob(crawler, postRepository, keywordService, notificationService,
+                                config.getInitialCrawlDays(), batchSize,
                                 config.getLookbackMinutes(), config.getRestartCrawlMinutes(), individualLock),
                         new CronTrigger(config.getCron())
                     );
