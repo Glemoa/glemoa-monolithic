@@ -70,10 +70,10 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("limit") Long limit);
 
     @Query(
-            value = "SELECT p.* " +
-                    "FROM (" +
+            value = "SELECT p.* FROM (" +
                     "SELECT id FROM post " +
-                    "WHERE source = :source AND title LIKE %:keyword% " +
+                    "WHERE (:source IS NULL OR source = :source) " +
+                    "AND MATCH(title) AGAINST(:keyword IN BOOLEAN MODE) " +
                     "ORDER BY created_at DESC, id DESC " +
                     "LIMIT :limit OFFSET :offset" +
                     ") t LEFT JOIN post p ON t.id = p.id",
@@ -86,10 +86,11 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("limit") Long limit);
 
     @Query(
-            value = "SELECT p.* " +
-                    "FROM (" +
+            value = "SELECT p.* FROM (" +
                     "SELECT id FROM post " +
-                    "WHERE source = :source AND created_at >= :startOfDay AND title LIKE %:keyword% " +
+                    "WHERE (:source IS NULL OR source = :source) " +
+                    "AND created_at >= :startOfDay " +
+                    "AND MATCH(title) AGAINST(:keyword IN BOOLEAN MODE) " +
                     "ORDER BY recommendation_count DESC " +
                     "LIMIT :limit OFFSET :offset" +
                     ") t LEFT JOIN post p ON t.id = p.id",
@@ -103,10 +104,11 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("limit") Long limit);
 
     @Query(
-            value = "SELECT p.* " +
-                    "FROM (" +
+            value = "SELECT p.* FROM (" +
                     "SELECT id FROM post " +
-                    "WHERE source = :source AND created_at >= :startOfDay AND title LIKE %:keyword% " +
+                    "WHERE (:source IS NULL OR source = :source) " +
+                    "AND created_at >= :startOfDay " +
+                    "AND MATCH(title) AGAINST(:keyword IN BOOLEAN MODE) " +
                     "ORDER BY view_count DESC " +
                     "LIMIT :limit OFFSET :offset" +
                     ") t LEFT JOIN post p ON t.id = p.id",
@@ -119,10 +121,9 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("offset") Long offset,
             @Param("limit") Long limit);
 
-
     @Query(
-            value = "select count(*) from (" +
-                    "   select id from post where source = :source limit :limit" +
+            value = "SELECT COUNT(*) FROM (" +
+                    "SELECT id FROM post WHERE (:source IS NULL OR source = :source) LIMIT :limit" +
                     ") t",
             nativeQuery = true
     )
@@ -131,8 +132,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("limit") Long limit);
 
     @Query(
-            value = "select count(*) from (" +
-                    "   select id from post where source = :source AND created_at >= :startOfDay limit :limit" +
+            value = "SELECT COUNT(*) FROM (" +
+                    "SELECT id FROM post WHERE (:source IS NULL OR source = :source) AND created_at >= :startOfDay LIMIT :limit" +
                     ") t",
             nativeQuery = true
     )
@@ -142,8 +143,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("limit") Long limit);
 
     @Query(
-            value = "select count(*) from (" +
-                    "   select id from post where source = :source AND title LIKE %:keyword% limit :limit" +
+            value = "SELECT COUNT(*) FROM (" +
+                    "SELECT id FROM post WHERE (:source IS NULL OR source = :source) AND MATCH(title) AGAINST(:keyword IN BOOLEAN MODE) LIMIT :limit" +
                     ") t",
             nativeQuery = true
     )
@@ -153,8 +154,8 @@ public interface PostRepository extends JpaRepository<Post, Long> {
             @Param("limit") Long limit);
 
     @Query(
-            value = "select count(*) from (" +
-                    "   select id from post where source = :source AND created_at >= :startOfDay AND title LIKE %:keyword% limit :limit" +
+            value = "SELECT COUNT(*) FROM (" +
+                    "SELECT id FROM post WHERE (:source IS NULL OR source = :source) AND created_at >= :startOfDay AND MATCH(title) AGAINST(:keyword IN BOOLEAN MODE) LIMIT :limit" +
                     ") t",
             nativeQuery = true
     )

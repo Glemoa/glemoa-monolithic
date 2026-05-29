@@ -1,6 +1,5 @@
-﻿package hyunsub.glemoa.reader.dto;
+package hyunsub.glemoa.reader.dto;
 
-import hyunsub.glemoa.reader.document.PostDocument;
 import hyunsub.glemoa.reader.domain.Post;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -8,8 +7,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 
 @Data
 @Builder
@@ -37,28 +34,6 @@ public class PostDto {
                 .createdAt(post.getCreatedAt())
                 .recommendationCount(post.getRecommendationCount())
                 .source(post.getSource())
-                .build();
-    }
-
-    public static PostDto fromPostDocument(PostDocument doc) {
-        if (doc == null) return null;
-
-        LocalDateTime createdAt = null;
-        if (doc.getCreatedAt() != null) {
-            // Instant를 한국 시간 LocalDateTime으로 변환
-            createdAt = LocalDateTime.ofInstant(doc.getCreatedAt(), ZoneId.of("Asia/Seoul"));
-        }
-
-        return PostDto.builder()
-                .id(Long.valueOf(doc.getId()))
-                .title(doc.getTitle())
-                .author(doc.getAuthor())
-                .source(doc.getSource())
-                .link(doc.getLink())
-                .commentCount(doc.getCommentCount())
-                .viewCount(doc.getViewCount())
-                .recommendationCount(doc.getRecommendationCount())
-                .createdAt(createdAt)
                 .build();
     }
 }
