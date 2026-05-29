@@ -13,7 +13,7 @@ import java.util.List;
 
 @Slf4j
 @RestController
-@RequestMapping("/notification")
+@RequestMapping("/glemoa-member/notification")
 public class NotificationController {
     private final NotificationService notificationService;
 

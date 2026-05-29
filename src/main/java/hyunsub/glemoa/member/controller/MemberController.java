@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @Slf4j
 @RestController
-@RequestMapping("/member")
+@RequestMapping("/glemoa-member/member")
 public class MemberController {
     private final MemberService memberService;
     private final GoogleService googleService;

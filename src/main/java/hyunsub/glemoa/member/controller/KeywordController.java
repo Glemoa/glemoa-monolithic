@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/keyword")
+@RequestMapping("/glemoa-member/keyword")
 public class KeywordController {
     private final KeywordService keywordService;
 

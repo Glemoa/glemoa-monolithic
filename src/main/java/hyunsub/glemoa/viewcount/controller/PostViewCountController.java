@@ -2,14 +2,12 @@ package hyunsub.glemoa.viewcount.controller;
 
 import hyunsub.glemoa.reader.dto.PostDto;
 import hyunsub.glemoa.viewcount.service.ViewCountService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
+@RequestMapping("/glemoa-view-count-rank")
 public class PostViewCountController {
     private final ViewCountService viewCountService;
 

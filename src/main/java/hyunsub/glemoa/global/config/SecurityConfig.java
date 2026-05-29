@@ -32,13 +32,14 @@ public class SecurityConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
-                                "/member/doSave", "/member/doLogin",
-                                "/member/google/doLogin", "/member/kakao/doLogin",
-                                "/member/refreshToken",
-                                "/recent-posts", "/today-recommended-posts",
-                                "/today-view-count-posts", "/search-posts",
-                                "/search-today-recommended-posts", "/search-today-view-count-posts",
-                                "/ranks/daily", "/views/**"
+                                "/glemoa-member/member/doSave", "/glemoa-member/member/doLogin",
+                                "/glemoa-member/member/google/doLogin", "/glemoa-member/member/kakao/doLogin",
+                                "/glemoa-member/member/refreshToken",
+                                "/glemoa-reader/recent-posts", "/glemoa-reader/today-recommended-posts",
+                                "/glemoa-reader/today-view-count-posts", "/glemoa-reader/search-posts",
+                                "/glemoa-reader/search-today-recommended-posts", "/glemoa-reader/search-today-view-count-posts",
+                                "/glemoa-reader/post/**",
+                                "/glemoa-view-count-rank/ranks/daily", "/glemoa-view-count-rank/views/**"
                         ).permitAll()
                         .anyRequest().authenticated()
                 )
