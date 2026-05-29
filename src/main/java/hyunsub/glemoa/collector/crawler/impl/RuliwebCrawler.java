@@ -76,6 +76,12 @@ public class RuliwebCrawler implements ICrawler {
                 log.info("Ruliweb " + page + "페이지 크롤링 결과: " + postElements.size());
 //                log.info("Ruliweb 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("페이지 결과 없음 - 크롤링 종료");
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (Element postElement : postElements) {
                     // tr 태그에 best_top_row 클래스가 있으면 건너뜀
                     if (postElement.hasClass("best_top_row")) {

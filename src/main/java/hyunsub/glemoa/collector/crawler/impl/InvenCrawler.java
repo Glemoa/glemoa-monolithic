@@ -65,6 +65,12 @@ public class InvenCrawler implements ICrawler {
 
                 log.info("Inven " + page + " page 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("페이지 결과 없음 - 크롤링 종료");
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (Element postElement : postElements) {
                     try {
                         // 제목, 링크 추출

@@ -63,6 +63,12 @@ public class PpomppuCrawler implements ICrawler {
                 log.info("Ppomppu " + page + "페이지 크롤링 결과: " + postElements.size());
 //                log.info("Ppomppu 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("페이지 결과 없음 - 크롤링 종료");
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (Element postElement : postElements) {
                     try {
                         // 광고성 게시글(AD)은 제외

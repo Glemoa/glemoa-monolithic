@@ -76,6 +76,12 @@ public class ArcaLiveCrawler implements ICrawler {
 
                 log.info("ArcaLive " + page + "페이지 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("페이지 결과 없음 - 크롤링 종료");
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (WebElement postElement : postElements) {
                     try {
                         // 제목, 링크, 게시글 번호(sourceId) 추출

@@ -58,6 +58,12 @@ public class DcInsideCrawler implements ICrawler {
 
                 log.info("DcInside " + page + "페이지 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("페이지 결과 없음 - 크롤링 종료");
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (Element postElement : postElements) {
                     String sourceIdElement = postElement.selectFirst("td.gall_num").text();
                     Element titleElement = postElement.selectFirst("td.gall_tit.ub-word a");

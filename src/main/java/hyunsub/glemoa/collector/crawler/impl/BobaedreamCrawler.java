@@ -66,6 +66,12 @@ public class BobaedreamCrawler implements ICrawler {
                 log.info("Bobaedream " + page + "페이지 크롤링 결과: " + postElements.size());
 //                log.info("Bobaedream 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("페이지 결과 없음 - 크롤링 종료");
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (Element postElement : postElements) {
                     try {
                         // 게시글 제목과 링크, 고유 번호(sourceId) 추출

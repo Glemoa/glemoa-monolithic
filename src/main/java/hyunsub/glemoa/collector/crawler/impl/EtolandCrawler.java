@@ -59,6 +59,12 @@ public class EtolandCrawler implements ICrawler {
 
                 log.info("Etoland " + page + "페이지 크롤링 결과: " + postElements.size());
 
+                if (postElements.isEmpty()) {
+                    log.info("Etoland {}페이지 결과 없음 - 크롤링 종료", page);
+                    continueCrawling = false;
+                    break;
+                }
+
                 for (Element postElement : postElements) {
                     try {
 
