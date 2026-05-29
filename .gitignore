@@ -1,0 +1,17 @@
+.gradle/
+build/
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Logs
+*.log
+
+# Local config (민감 정보 포함)
+src/main/resources/application-local.yaml
+src/main/resources/application-prod.yaml
